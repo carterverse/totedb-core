@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://totedb.dev/schemas/claude-project-assignment.schema.json",
+  "title": "ToteDB Claude Project Assignment",
+  "type": "object",
+  "required": ["version", "provider", "projects"],
+  "properties": {
+    "version": { "const": 1 },
+    "provider": { "const": "claude" },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["projectKey", "name", "conversationIds", "assignmentSource"],
+        "properties": {
+          "projectKey": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "name": { "type": "string", "minLength": 1 },
+          "instructions": { "type": "string" },
+          "conversationIds": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          },
+          "knowledgePaths": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          },
+          "assignmentSource": { "const": "user-supplied" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

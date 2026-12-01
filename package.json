@@ -1,0 +1,65 @@
+{
+  "name": "@totedb/core",
+  "version": "0.2.0-alpha.2",
+  "description": "Local-first, branch-aware continuity and provenance for AI projects.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/carterverse/totedb-core.git"
+  },
+  "homepage": "https://totedb.eti-charterx-2003.chatgpt.site/",
+  "keywords": [
+    "mcp",
+    "ai-memory",
+    "provenance",
+    "openai",
+    "claude",
+    "sqlite",
+    "local-first"
+  ],
+  "packageManager": "npm@11.9.0",
+  "type": "module",
+  "bin": {
+    "totedb": "./dist/cli.js"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "schemas",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "start": "node dist/cli.js serve --transport stdio",
+    "start:http": "node dist/cli.js serve --transport http",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "tsc -p tsconfig.json --noEmit && vitest run",
+    "demo": "node examples/demo.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "better-sqlite3": "^13.0.2",
+    "express": "^5.2.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.10.0",
+    "tsx": "^4.20.6",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  },
+  "private": true
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "night-train",
+    "title": "Night train field guide",
+    "current_node": "print-proof",
+    "mapping": {
+      "question": {
+        "id": "question",
+        "parent": null,
+        "children": [
+          "pocket-map",
+          "audio-guide"
+        ],
+        "message": {
+          "id": "msg-question",
+          "author": {
+            "role": "user"
+          },
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "What should we make for visitors taking the night train for the first time?"
+            ]
+          },
+          "create_time": 1796072400
+        }
+      },
+      "pocket-map": {
+        "id": "pocket-map",
+        "parent": "question",
+        "children": [
+          "print-proof"
+        ],
+        "message": {
+          "id": "msg-pocket-map",
+          "author": {
+            "role": "assistant"
+          },
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Make a pocket map. Show the last two stops, the platform change and the exit that stays open after midnight."
+            ]
+          },
+          "create_time": 1796072460
+        }
+      },
+      "audio-guide": {
+        "id": "audio-guide",
+        "parent": "question",
+        "children": [],
+        "message": {
+          "id": "msg-audio-guide",
+          "author": {
+            "role": "assistant"
+          },
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Try an audio guide. Record a short introduction for each station so visitors can listen as the train arrives."
+            ]
+          },
+          "create_time": 1796072520
+        }
+      },
+      "print-proof": {
+        "id": "print-proof",
+        "parent": "pocket-map",
+        "children": [],
+        "message": {
+          "id": "msg-print-proof",
+          "author": {
+            "role": "user"
+          },
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Go with the pocket map. Print a two-color proof and check that the transfer is readable under the platform lights."
+            ]
+          },
+          "create_time": 1796072580
+        }
+      }
+    }
+  }
+]

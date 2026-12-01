@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://totedb.dev/schemas/import-manifest.schema.json",
+  "title": "ToteDB Import Manifest",
+  "type": "object",
+  "required": ["report", "warnings", "items"],
+  "properties": {
+    "report": {
+      "type": "object",
+      "required": [
+        "id",
+        "source",
+        "projectId",
+        "inputName",
+        "parserVersion",
+        "schemaVersion",
+        "dryRun",
+        "redactionCount",
+        "rawPayloadPreservation",
+        "startedAt",
+        "status",
+        "summary"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "source": { "enum": ["openai", "claude", "generic"] },
+        "projectId": { "type": "string", "minLength": 1 },
+        "inputName": { "type": "string", "minLength": 1 },
+        "inputFingerprint": { "type": ["string", "null"] },
+        "parserVersion": { "type": "string", "minLength": 1 },
+        "schemaVersion": { "type": "integer", "minimum": 1 },
+        "dryRun": { "type": "boolean" },
+        "redactionCount": { "type": "integer", "minimum": 0 },
+        "rawPayloadPreservation": { "enum": ["scoped", "none"] },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": ["string", "null"], "format": "date-time" },
+        "status": { "enum": ["running", "completed", "failed"] },
+        "summary": { "type": "object" },
+        "error": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "severity", "message"],
+        "properties": {
+          "code": { "type": "string" },
+          "severity": { "enum": ["info", "warning", "error"] },
+          "message": { "type": "string" },
+          "threadExternalId": { "type": "string" },
+          "providerNodeId": { "type": "string" },
+          "sourceLocator": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["itemType", "externalId", "outcome", "reasonCode", "detail", "createdAt"],
+        "properties": {
+          "itemType": { "type": "string" },
+          "externalId": { "type": ["string", "null"] },
+          "outcome": {
+            "enum": ["imported", "updated", "unchanged", "skipped", "conflict", "degraded", "unsupported"]
+          },
+          "reasonCode": { "type": ["string", "null"] },
+          "detail": { "type": "object" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
